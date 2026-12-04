@@ -159,3 +159,79 @@ else:
 
 print("\nThank you for visiting CodeBite Restaurant!")
 print("Have a wonderful day!")
+
+
+import json
+import os
+from datetime import datetime
+
+FILE = "expenses.json"
+
+def load_expenses():
+    if os.path.exists(FILE):
+        with open(FILE, "r") as f:
+            return json.load(f)
+    return []
+
+def save_expenses(expenses):
+    with open(FILE, "w") as f:
+        json.dump(expenses, f, indent=4)
+
+def add_expense(expenses):
+    amount = float(input("Enter amount: ₹"))
+    category = input("Enter category: ")
+    note = input("Enter description: ")
+
+    expenses.append({
+        "amount": amount,
+        "category": category,
+        "note": note,
+        "date": datetime.now().strftime("%d-%m-%Y %H:%M")
+    })
+
+    save_expenses(expenses)
+    print("\nExpense added successfully!")
+
+def view_expenses(expenses):
+    print("\n----- YOUR EXPENSES -----")
+
+    if not expenses:
+        print("No expenses found.")
+        return
+
+    for i, expense in enumerate(expenses, 1):
+        print(f"{i}. ₹{expense['amount']} | "
+              f"{expense['category']} | "
+              f"{expense['note']} | "
+              f"{expense['date']}")
+
+def show_total(expenses):
+    total = sum(item["amount"] for item in expenses)
+    print(f"\nTotal Expenses: ₹{total:.2f}")
+
+def main():
+    expenses = load_expenses()
+
+    while True:
+        print("\n===== EXPENSE TRACKER =====")
+        print("1. Add Expense")
+        print("2. View Expenses")
+        print("3. Show Total")
+        print("4. Exit")
+
+        choice = input("\nChoose an option: ")
+
+        if choice == "1":
+            add_expense(expenses)
+        elif choice == "2":
+            view_expenses(expenses)
+        elif choice == "3":
+            show_total(expenses)
+        elif choice == "4":
+            print("Thank you for using Expense Tracker!")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+if __name__ == "__main__":
+    main()
