@@ -1,0 +1,11 @@
+#  while loops
+
+a =  int(input("Enter your number : "))
+
+rev =  0
+
+while a > 0:
+    rev = (rev * 10 + a % 10)
+    a = a // 10
+
+print(rev)
